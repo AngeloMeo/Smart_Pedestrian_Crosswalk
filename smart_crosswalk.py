@@ -65,14 +65,24 @@ class SmartCrosswalk:
         User Story 3: Checks whether the manual button on Pin 16 is pressed (GPIO.LOW).
         Raises SmartCrosswalkError on invalid pin readings.
         """
-        pass
+        if GPIO.input(self.BUTTON_PIN) not in [GPIO.HIGH, GPIO.LOW]:
+            raise SmartCrosswalkError
+
+        if GPIO.input(self.BUTTON_PIN) == GPIO.HIGH:
+            return True
+        elif GPIO.input(self.BUTTON_PIN) == GPIO.LOW:
+            return False
+        return None
 
     def activate_manual_beacon(self) -> None:
         """
         User Story 3: If the manual button is pressed, turns the LED ON for 10 seconds
         without checking the PIR sensor, then turns it OFF.
         """
-        pass
+        if self.is_button_pressed():
+            self.set_beacon(True)
+            time.sleep(10)
+            self.set_beacon(False)
 
     def manage_crosswalk(self) -> None:
         """
