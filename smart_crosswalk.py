@@ -80,15 +80,17 @@ class SmartCrosswalk:
         without checking the PIR sensor, then turns it OFF.
         """
         if self.is_button_pressed():
-            self.set_beacon(True)
-            time.sleep(10)
-            self.set_beacon(False)
+            if self.check_pedestrian_presence():
+                self.set_beacon(True)
+                time.sleep(10)
+            elif not self.check_pedestrian_presence():
+                self.set_beacon(False)
 
     def manage_crosswalk(self) -> None:
         """
         User Story 4: Polls the manual button and updates the LED based on PIR presence.
         """
-        pass
+        self.activate_manual_beacon()
 
     def cleanup(self) -> None:
         GPIO.output(self.LED_PIN, GPIO.LOW)
